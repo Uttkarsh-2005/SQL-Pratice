@@ -1,0 +1,1289 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 10
+Server version: 9.6.0 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use Lalla1030;
+Database changed
+mysql> create table students(roll_no int,name varchar(50),marks float);
+Query OK, 0 rows affected (0.423 sec)
+mysql> insert into students values(101,'amit',89.5);
+Query OK, 1 row affected (0.191 sec)
+
+mysql> select*from students;
++---------+------+-------+
+| roll_no | name | marks |
++---------+------+-------+
+|     101 | amit |  89.5 |
++---------+------+-------+
+1 row in set (0.008 sec)
+mysql> insert into students values(103,'surya',null);
+Query OK, 1 row affected (0.128 sec)
+
+mysql> select name from students;
++-------+
+| name  |
++-------+
+| amit  |
+| surya |
++-------+
+2 rows in set (0.014 sec)
+
+mysql> select name,marks from students;
++-------+-------+
+| name  | marks |
++-------+-------+
+| amit  |  89.5 |
+| surya |  NULL |
++-------+-------+
+2 rows in set (0.011 sec)
+
+mysql> select marks,name from students;
++-------+-------+
+| marks | name  |
++-------+-------+
+|  89.5 | amit  |
+|  NULL | surya |
++-------+-------+
+2 rows in set (0.009 sec)
+
+mysql> insert into students values(104,"virat",99.1),(105,"hardik",66.6),(106,"hardik",56);
+Query OK, 3 rows affected (0.041 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> create table op1031(eid int, esal float, ename varchar(20));
+Query OK, 0 rows affected (0.114 sec)
+
+mysql> insert into op1031 values(1,2000,"amit"),(2,3000,"Vishal"),(3,4000,"Chintu");
+Query OK, 3 rows affected (0.044 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select * from op1031;
++------+------+--------+
+| eid  | esal | ename  |
++------+------+--------+
+|    1 | 2000 | amit   |
+|    2 | 3000 | Vishal |
+|    3 | 4000 | Chintu |
++------+------+--------+
+3 rows in set (0.005 sec)
+
+mysql> commit;
+Query OK, 0 rows affected (0.003 sec)
+
+mysql> drop table op1031;
+Query OK, 0 rows affected (0.094 sec)
+
+mysql> select * from op1031;
+ERROR 1146 (42S02): Table 'lalla1030.op1031' doesn't exist
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| lalla1030          |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+5 rows in set (0.011 sec)
+
+mysql> show tables;
++---------------------+
+| Tables_in_lalla1030 |
++---------------------+
+| students            |
++---------------------+
+1 row in set (0.063 sec)
+
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 11
+Server version: 9.6.0 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use lalla1030;
+Database changed
+mysql> desc students;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| roll_no | int         | YES  |     | NULL    |       |
+| name    | varchar(50) | YES  |     | NULL    |       |
+| marks   | float       | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+3 rows in set (0.048 sec)
+
+mysql> select * from students;
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     101 | amit   |  89.5 |
+|     103 | surya  |  NULL |
+|     104 | virat  |  99.1 |
+|     105 | hardik |  66.6 |
+|     106 | hardik |    56 |
++---------+--------+-------+
+5 rows in set (0.007 sec)
+
+mysql> insert into students values(107,"jkl",69),(107,"klo",56);
+Query OK, 2 rows affected (0.039 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> select* from students;
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     101 | amit   |  89.5 |
+|     103 | surya  |  NULL |
+|     104 | virat  |  99.1 |
+|     105 | hardik |  66.6 |
+|     106 | hardik |    56 |
+|     107 | jkl    |    69 |
+|     107 | klo    |    56 |
++---------+--------+-------+
+7 rows in set (0.005 sec)
+
+mysql> select* from students order by marks;
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     103 | surya  |  NULL |
+|     106 | hardik |    56 |
+|     107 | klo    |    56 |
+|     105 | hardik |  66.6 |
+|     107 | jkl    |    69 |
+|     101 | amit   |  89.5 |
+|     104 | virat  |  99.1 |
++---------+--------+-------+
+7 rows in set (0.007 sec)
+
+mysql> select* from students order by marks desc;
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     104 | virat  |  99.1 |
+|     101 | amit   |  89.5 |
+|     107 | jkl    |    69 |
+|     105 | hardik |  66.6 |
+|     106 | hardik |    56 |
+|     107 | klo    |    56 |
+|     103 | surya  |  NULL |
++---------+--------+-------+
+7 rows in set (0.005 sec)
+
+mysql> select* from students order by marks desc,name asc;
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     104 | virat  |  99.1 |
+|     101 | amit   |  89.5 |
+|     107 | jkl    |    69 |
+|     105 | hardik |  66.6 |
+|     106 | hardik |    56 |
+|     107 | klo    |    56 |
+|     103 | surya  |  NULL |
++---------+--------+-------+
+7 rows in set (0.096 sec)
+
+mysql> select*from students order by name asc;
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     101 | amit   |  89.5 |
+|     105 | hardik |  66.6 |
+|     106 | hardik |    56 |
+|     107 | jkl    |    69 |
+|     107 | klo    |    56 |
+|     103 | surya  |  NULL |
+|     104 | virat  |  99.1 |
++---------+--------+-------+
+7 rows in set (0.005 sec)
+
+mysql> select* from students order by marks desc,name asc;
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     104 | virat  |  99.1 |
+|     101 | amit   |  89.5 |
+|     107 | jkl    |    69 |
+|     105 | hardik |  66.6 |
+|     106 | hardik |    56 |
+|     107 | klo    |    56 |
+|     103 | surya  |  NULL |
++---------+--------+-------+
+7 rows in set (0.096 sec)
+
+mysql> select*from students order by name asc;
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     101 | amit   |  89.5 |
+|     105 | hardik |  66.6 |
+|     106 | hardik |    56 |
+|     107 | jkl    |    69 |
+|     107 | klo    |    56 |
+|     103 | surya  |  NULL |
+|     104 | virat  |  99.1 |
++---------+--------+-------+
+7 rows in set (0.005 sec)
+mysql> select * from students limit 3;
++---------+-------+-------+
+| roll_no | name  | marks |
++---------+-------+-------+
+|     101 | amit  |  89.5 |
+|     103 | surya |  NULL |
+|     104 | virat |  99.1 |
++---------+-------+-------+
+3 rows in set (0.008 sec)
+mysql> select * from students limit 3 offset 2;
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     104 | virat  |  99.1 |
+|     105 | hardik |  66.6 |
+|     106 | hardik |    56 |
++---------+--------+-------+
+3 rows in set (0.007 sec)
+mysql> select * from students order by marks limit 3;
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     103 | surya  |  NULL |
+|     106 | hardik |    56 |
+|     107 | klo    |    56 |
++---------+--------+-------+
+3 rows in set (0.009 sec)
+
+mysql> select * from students order by marks desc limit 3;
++---------+-------+-------+
+| roll_no | name  | marks |
++---------+-------+-------+
+|     104 | virat |  99.1 |
+|     101 | amit  |  89.5 |
+|     107 | jkl   |    69 |
++---------+-------+-------+
+3 rows in set (0.009 sec)
+
+mysql> select * from lalla1030.students;
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     101 | amit   |  89.5 |
+|     103 | surya  |  NULL |
+|     104 | virat  |  99.1 |
+|     105 | hardik |  66.6 |
+|     106 | hardik |    56 |
+|     107 | jkl    |    69 |
+|     107 | klo    |    56 |
++---------+--------+-------+
+7 rows in set (0.007 sec)
+
+mysql> use lalla1031;
+Database changed
+mysql> select * from lalla1030.students;
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     101 | amit   |  89.5 |
+|     103 | surya  |  NULL |
+|     104 | virat  |  99.1 |
+|     105 | hardik |  66.6 |
+|     106 | hardik |    56 |
+|     107 | jkl    |    69 |
+|     107 | klo    |    56 |
++---------+--------+-------+
+7 rows in set (0.007 sec)
+
+mysql> show tables;
+Empty set (0.025 sec)
+
+mysql> use lalla1030;
+Database changed
+mysql> show tables;
++---------------------+
+| Tables_in_lalla1030 |
++---------------------+
+| students            |
++---------------------+
+1 row in set (0.026 sec)
+
+mysql> select * from lalla1030.students;
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     101 | amit   |  89.5 |
+|     103 | surya  |  NULL |
+|     104 | virat  |  99.1 |
+|     105 | hardik |  66.6 |
+|     106 | hardik |    56 |
+|     107 | jkl    |    69 |
+|     107 | klo    |    56 |
++---------+--------+-------+
+7 rows in set (0.007 sec)
+
+mysql> show tables;
+Empty set (0.025 sec)
+
+mysql> use lalla1030;
+Database changed
+mysql> show tables;
++---------------------+
+| Tables_in_lalla1030 |
++---------------------+
+| students            |
++---------------------+
+1 row in set (0.026 sec)
+
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 10
+Server version: 9.6.0 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use lalla1030;
+Database changed
+mysql> show tables
+    -> ;
++---------------------+
+| Tables_in_lalla1030 |
++---------------------+
+| students            |
++---------------------+
+1 row in set (0.244 sec)
+
+mysql> desc students
+    -> ;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| roll_no | int         | YES  |     | NULL    |       |
+| name    | varchar(50) | YES  |     | NULL    |       |
+| marks   | float       | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+3 rows in set (0.165 sec)
+
+mysql> select marks,name from students;
++-------+--------+
+| marks | name   |
++-------+--------+
+|  89.5 | amit   |
+|  NULL | surya  |
+|  99.1 | virat  |
+|  66.6 | hardik |
+|    56 | hardik |
+|    69 | jkl    |
+|    56 | klo    |
++-------+--------+
+7 rows in set (0.164 sec)
+
+mysql> select marks,name from students order by name asc;
++-------+--------+
+| marks | name   |
++-------+--------+
+|  89.5 | amit   |
+|  66.6 | hardik |
+|    56 | hardik |
+|    69 | jkl    |
+|    56 | klo    |
+|  NULL | surya  |
+|  99.1 | virat  |
++-------+--------+
+7 rows in set (0.112 sec)
+
+mysql> select marks,name from students order by name asc limit 3;
++-------+--------+
+| marks | name   |
++-------+--------+
+|  89.5 | amit   |
+|  66.6 | hardik |
+|    56 | hardik |
++-------+--------+
+3 rows in set (0.008 sec)
+
+mysql> select * from students where roll_no = 103;
++---------+-------+-------+
+| roll_no | name  | marks |
++---------+-------+-------+
+|     103 | surya |  NULL |
++---------+-------+-------+
+1 row in set (0.092 sec)
+mysql> select * from students limit 3 offset 2;
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     104 | virat  |  99.1 |
+|     105 | hardik |  66.6 |
+|     106 | hardik |    56 |
++---------+--------+-------+
+3 rows in set (0.013 sec)
+
+mysql> select * from students;
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     101 | amit   |  89.5 |
+|     103 | surya  |  NULL |
+|     104 | virat  |  99.1 |
+|     105 | hardik |  66.6 |
+|     106 | hardik |    56 |
+|     107 | jkl    |    69 |
+|     107 | klo    |    56 |
++---------+--------+-------+
+7 rows in set (0.007 sec)
+
+mysql> select * from students where roll_no !=103;
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     101 | amit   |  89.5 |
+|     104 | virat  |  99.1 |
+|     105 | hardik |  66.6 |
+|     106 | hardik |    56 |
+|     107 | jkl    |    69 |
+|     107 | klo    |    56 |
++---------+--------+-------+
+6 rows in set (0.008 sec)
+
+mysql> select * from students where roll_no<>103;
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     101 | amit   |  89.5 |
+|     104 | virat  |  99.1 |
+|     105 | hardik |  66.6 |
+|     106 | hardik |    56 |
+|     107 | jkl    |    69 |
+|     107 | klo    |    56 |
++---------+--------+-------+
+6 rows in set (0.007 sec)
+mysql> select * from students where marks is NULL;
++---------+-------+-------+
+| roll_no | name  | marks |
++---------+-------+-------+
+|     103 | surya |  NULL |
++---------+-------+-------+
+1 row in set (0.006 sec)
+
+mysql> select * from students where marks is not NULL;
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     101 | amit   |  89.5 |
+|     104 | virat  |  99.1 |
+|     105 | hardik |  66.6 |
+|     106 | hardik |    56 |
+|     107 | jkl    |    69 |
+|     107 | klo    |    56 |
++---------+--------+-------+
+6 rows in set (0.006 sec)mysql> select * from students where marks > 70;
++---------+-------+-------+
+| roll_no | name  | marks |
++---------+-------+-------+
+|     101 | amit  |  89.5 |
+|     104 | virat |  99.1 |
++---------+-------+-------+
+2 rows in set (0.051 sec)
+
+mysql> select * from students where marks<= 70;
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     105 | hardik |  66.6 |
+|     106 | hardik |    56 |
+|     107 | jkl    |    69 |
+|     107 | klo    |    56 |
++---------+--------+-------+
+4 rows in set (0.005 sec)
+mysql> select * from students where roll_no in (102,105,107);
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     105 | hardik |  66.6 |
+|     107 | jkl    |    69 |
+|     107 | klo    |    56 |
++---------+--------+-------+
+3 rows in set (0.006 sec)
+mysql> select * from students where  roll_no not in(102,105,107);
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     101 | amit   |  89.5 |
+|     103 | surya  |  NULL |
+|     104 | virat  |  99.1 |
+|     106 | hardik |    56 |
++---------+--------+-------+
+4 rows in set (0.022 sec)
+mysql> select * from students where  roll_no not in(102,105,110);
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     101 | amit   |  89.5 |
+|     103 | surya  |  NULL |
+|     104 | virat  |  99.1 |
+|     106 | hardik |    56 |
+|     107 | jkl    |    69 |
+|     107 | klo    |    56 |
++---------+--------+-------+
+6 rows in set (0.025 sec)
+
+mysql> select * from students where  roll_no in(102,105,110);
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     105 | hardik |  66.6 |
++---------+--------+-------+
+1 row in set (0.007 sec)
+mysql> select * from students where marks between 60 and 80;
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     105 | hardik |  66.6 |
+|     107 | jkl    |    69 |
++---------+--------+-------+
+2 rows in set (0.028 sec)
+mysql> select * from students where marks not between  60 and 80;
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     101 | amit   |  89.5 |
+|     104 | virat  |  99.1 |
+|     106 | hardik |    56 |
+|     107 | klo    |    56 |
++---------+--------+-------+
+4 rows in set (0.034 sec)mysql> select * from students where marks=56;
++---------+--------+-------+
+| roll_no | name   | marks |
++---------+--------+-------+
+|     106 | hardik |    56 |
+|     107 | klo    |    56 |
++---------+--------+-------+
+2 rows in set (0.009 sec)
+mysql> select * from students where marks=99.1;
+Empty set (0.006 sec)
+
+ysql> select * from students where marks==99.1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '==99.1' at line 1
+mysql> 
+
+
+Query OK, 0 rows affected (0.006 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+ysql> update students set name ='rohit' marks = 98.9 where name  'jkl';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'markupdate students set name ='rohit' , marks = 98.9 where name =  'jkl';
+Query OK, 1 row affected (0.133 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from students ;
++---------+---------+--------+
+| roll_no | name    | marks  |
++---------+---------+--------+
+|     101 | amit    |   89.5 |
+|     103 | surya   |     10 |
+|     104 | rohit   |   98.9 |
+|     105 | hardik  |   76.6 |
+|     106 | hardik  |     66 |
+|     107 | rohit   |   98.9 |
+|     107 | klo     |     61 |
+|     108 | Kanha   |   94.6 |
+|     109 | Krishna |     50 |
+|     110 | kalua   | 104.97 |
++---------+---------+--------+
+10 rows in set (0.007 sec)
+
+ ysql> update students set marks = marks + 5 where roll_no in(107,109,104);
+Query OK, 4 rows affected (0.143 sec)
+Rows matched: 4  Changed: 4  Warnings: 0
+
+mysql> select * from students ;
++---------+---------+--------+
+| roll_no | name    | marks  |
++---------+---------+--------+
+|     101 | amit    |   89.5 |
+|     103 | surya   |     10 |
+|     104 | rohit   |  103.9 |
+|     105 | hardik  |   76.6 |
+|     106 | hardik  |     66 |
+|     107 | rohit   |  103.9 |
+|     107 | klo     |     66 |
+|     108 | Kanha   |   94.6 |
+|     109 | Krishna |     55 |
+|     110 | kalua   | 104.97 |
++---------+---------+--------+
+10 rows in set (0.005 sec)
+
+mysql>  update students set marks =
+    ->  case when roll_no=101 then 91
+    ->  when roll_no =107 then 94
+    ->  when roll_no = 110 then 89
+    ->  when roll_no =103 then 94
+    ->  else marks-3
+    -> end;
+Query OK, 10 rows affected (0.133 sec)
+Rows matched: 10  Changed: 10  Warnings: 0
+
+mysql> select * from students;
++---------+---------+-------+
+| roll_no | name    | marks |
++---------+---------+-------+
+|     101 | amit    |    91 |
+|     103 | surya   |    94 |
+|     104 | rohit   | 100.9 |
+|     105 | hardik  |  73.6 |
+|     106 | hardik  |    63 |
+|     107 | rohit   |    94 |
+|     107 | klo     |    94 |
+|     108 | Kanha   |  91.6 |
+|     109 | Krishna |    52 |
+|     110 | kalua   |    89 |
++---------+---------+-------+
+10 rows in set (0.006 sec)
+
+mysql> create table st4 as select * from students;
+Query OK, 10 rows affected (0.149 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> select * from st4;
++---------+---------+-------+--------+
+| roll_no | name    | marks | course |
++---------+---------+-------+--------+
+|     101 | amit    |    91 | NULL   |
+|     103 | surya   |    94 | NULL   |
+|     104 | rohit   | 100.9 | NULL   |
+|     105 | hardik  |  73.6 | NULL   |
+|     106 | hardik  |    63 | NULL   |
+|     107 | rohit   |    94 | NULL   |
+|     107 | klo     |    94 | NULL   |
+|     108 | Kanha   |  91.6 | NULL   |
+|     109 | Krishna |    52 | NULL   |
+|     110 | kalua   |    89 | NULL   |
++---------+---------+-------+--------+
+10 rows in set (0.006 sec)
+
+mysql> delete from st4 where roll_no = 104;
+Query OK, 1 row affected (0.034 sec)
+
+mysql> select * from st4;
++---------+---------+-------+--------+
+| roll_no | name    | marks | course |
++---------+---------+-------+--------+
+|     101 | amit    |    91 | NULL   |
+|     103 | surya   |    94 | NULL   |
+|     105 | hardik  |  73.6 | NULL   |
+|     106 | hardik  |    63 | NULL   |
+|     107 | rohit   |    94 | NULL   |
+|     107 | klo     |    94 | NULL   |
+|     108 | Kanha   |  91.6 | NULL   |
+|     109 | Krishna |    52 | NULL   |
+|     110 | kalua   |    89 | NULL   |
++---------+---------+-------+--------+
+9 rows in set (0.005 sec)
+mysql> delete from st4 limit 3;
+Query OK, 3 rows affected (0.029 sec)
+
+mysql> select * from st4;
++---------+---------+-------+--------+
+| roll_no | name    | marks | course |
++---------+---------+-------+--------+
+|     106 | hardik  |    63 | NULL   |
+|     107 | rohit   |    94 | NULL   |
+|     107 | klo     |    94 | NULL   |
+|     108 | Kanha   |  91.6 | NULL   |
+|     109 | Krishna |    52 | NULL   |
+|     110 | kalua   |    89 | NULL   |
++---------+---------+-------+--------+
+6 rows in set (0.006 sec)
+mysql> delete from st4 where marks<90 order by name;
+Query OK, 4 rows affected (0.041 sec)
+
+mysql> select * from st4;
++---------+-------+-------+--------+
+| roll_no | name  | marks | course |
++---------+-------+-------+--------+
+|     101 | amit  |    91 | NULL   |
+|     103 | surya |    94 | NULL   |
+|     104 | rohit | 100.9 | NULL   |
+|     107 | rohit |    94 | NULL   |
+|     107 | klo   |    94 | NULL   |
+|     108 | Kanha |  91.6 | NULL   |
++---------+-------+-------+--------+
+6 rows in set (0.005 sec)
+mysql> update st4 set course =
+    -> case when roll_no=101 then 'DS'
+    -> when roll_no=103 then 'DA'
+    -> when roll_no=105 then 'DS'
+    -> when roll_no=103 then 'DA'
+    -> else 'Ai'
+    -> end;
+Query OK, 6 rows affected (0.040 sec)
+Rows matched: 6  Changed: 6  Warnings: 0
+
+mysql> select * from st4;
++---------+-------+-------+--------+------+
+| roll_no | name  | marks | course | adr  |
++---------+-------+-------+--------+------+
+|     101 | amit  |    91 | DS     | NULL |
+|     103 | surya |    94 | DA     | NULL |
+|     104 | rohit | 100.9 | Ai     | NULL |
+|     107 | rohit |    94 | Ai     | NULL |
+|     107 | klo   |    94 | Ai     | NULL |
+|     108 | Kanha |  91.6 | Ai     | NULL |
++---------+-------+-------+--------+------+
+6 rows in set (0.005 sec)
+mysql> update  st4 set adr='delhi' where adr is  null;
+Query OK, 6 rows affected (0.031 sec)
+Rows matched: 6  Changed: 6  Warnings: 0
+
+mysql> select * from st4;
++---------+-------+-------+--------+-------+
+| roll_no | name  | marks | course | adr   |
++---------+-------+-------+--------+-------+
+|     101 | amit  |    91 | DS     | delhi |
+|     103 | surya |    94 | DA     | delhi |
+|     104 | rohit | 100.9 | Ai     | delhi |
+|     107 | rohit |    94 | Ai     | delhi |
+|     107 | klo   |    94 | Ai     | delhi |
+|     108 | Kanha |  91.6 | Ai     | delhi |
++---------+-------+-------+--------+-------+
+6 rows in set (0.006 sec)
+
+mysql> alter table st4 modify column name varchar(30);
+Query OK, 6 rows affected (0.288 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql> select * from st4;
++---------+-------+-------+--------+-------+
+| roll_no | name  | marks | course | adr   |
++---------+-------+-------+--------+-------+
+|     101 | amit  |    91 | DS     | delhi |
+|     103 | surya |    94 | DA     | delhi |
+|     104 | rohit | 100.9 | Ai     | delhi |
+|     107 | rohit |    94 | Ai     | delhi |
+|     107 | klo   |    94 | Ai     | delhi |
+|     108 | Kanha |  91.6 | Ai     | delhi |
++---------+-------+-------+--------+-------+
+6 rows in set (0.005 sec)
+mysql> alter table st4 add ufm varchar(20);
+Query OK, 0 rows affected (0.281 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from st4;
++---------+-------+-------+--------+-------+------+
+| roll_no | name  | marks | course | adr   | ufm  |
++---------+-------+-------+--------+-------+------+
+|     103 | surya |    94 | DA     | delhi | NULL |
+|     107 | rohit |    94 | Ai     | delhi | NULL |
+|     107 | klo   |    94 | Ai     | delhi | NULL |
+|     108 | Kanha |  91.6 | Ai     | delhi | NULL |
++---------+-------+-------+--------+-------+------+
+4 rows in set (0.006 sec)
+mysql> update st4 set ufm=2 where ufm is null;
+Query OK, 4 rows affected (0.143 sec)
+Rows matched: 4  Changed: 4  Warnings: 0
+mysql> update st4 set ufm=2 where ufm is null;
+Query OK, 4 rows affected (0.143 sec)
+Rows matched: 4  Changed: 4  Warnings: 0
+mysql> select * from st4;
++---------+-------+-------+--------+-------+------+
+| roll_no | name  | marks | course | adr   | ufm  |
++---------+-------+-------+--------+-------+------+
+|     103 | surya |    94 | DA     | delhi | 2    |
+|     107 | rohit |    94 | Ai     | delhi | 2    |
+|     107 | klo   |    94 | Ai     | delhi | 2    |
+|     108 | Kanha |  91.6 | Ai     | delhi | 2    |
++---------+-------+-------+--------+-------+------+
+4 rows in set (0.006 sec)
+
+mysql> alter table st4 drop ufm;
+Query OK, 0 rows affected (0.193 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from st4;
++---------+-------+-------+--------+-------+
+| roll_no | name  | marks | course | adr   |
++---------+-------+-------+--------+-------+
+|     103 | surya |    94 | DA     | delhi |
+|     107 | rohit |    94 | Ai     | delhi |
+|     107 | klo   |    94 | Ai     | delhi |
+|     108 | Kanha |  91.6 | Ai     | delhi |
++---------+-------+-------+--------+-------+
+4 rows in set (0.005 sec)
+mysql> alter table st4 rename column roll_no to roll;
+Query OK, 0 rows affected (0.167 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from st4;
++------+-------+-------+--------+-------+
+| roll | name  | marks | course | adr   |
++------+-------+-------+--------+-------+
+|  103 | surya |    94 | HS     | delhi |
+|  107 | rohit |    94 | LD     | delhi |
+|  107 | klo   |    94 | LD     | delhi |
+|  108 | Kanha |  91.6 | AI     | delhi |
++------+-------+-------+--------+-------+
+4 rows in set (0.006 sec)
+mysql> alter table st4 rename to st6;
+Query OK, 0 rows affected (0.202 sec)
+
+mysql> alter table st6 rename to st4;
+Query OK, 0 rows affected (0.190 sec)
+
+mysql>   select * from st4;
++------+-------+-------+--------+-------+
+| roll | name  | marks | course | adr   |
++------+-------+-------+--------+-------+
+|  103 | surya |    94 | HS     | delhi |
+|  107 | rohit |    94 | LD     | delhi |
+|  107 | klo   |    94 | LD     | delhi |
+|  108 | Kanha |  91.6 | AI     | delhi |
++------+-------+-------+--------+-------mysql> update st4 set roll_no= 109 where name = "kanha";
+Query OK, 1 row affected (0.109 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> alter table st4 add constraint uk_roll unique(roll_no);
+Query OK, 0 rows affected (0.521 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc st4;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| roll_no | int         | YES  | UNI | NULL    |       |
+| name    | varchar(30) | YES  |     | NULL    |       |
+| marks   | float       | YES  |     | NULL    |       |
+| course  | varchar(20) | YES  |     | NULL    |       |
+| adr     | varchar(20) | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+5 rows in set (0.184 sec)
+mysql> alter table st4  add constraint ul_name unique(name);
+Query OK, 0 rows affected (0.389 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+mysql> alter table st4 drop constraint ul_name;
+Query OK, 0 rows affected (0.184 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> show create table st4;
++-------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table | Create Table                                                                                                                                                                                                                                                                                     |
++-------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| st4   | CREATE TABLE `st4` (
+  `roll_no` int DEFAULT NULL,
+  `name` varchar(30) DEFAULT NULL,
+  `marks` float DEFAULT NULL,
+  `course` varchar(20) DEFAULT NULL,
+  `adr` varchar(20) DEFAULT NULL,
+  UNIQUE KEY `uk_roll` (`roll_no`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++-------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.129 sec)
+
+mysql> create table uk_table(c1 int ,c2 int , c3 int,constraint uk_c1 unique(c1));
+Query OK, 0 rows affected (0.421 sec)
+mysql> alter table st4 modify roll_no int not null;
+Query OK, 0 rows affected (1.115 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+mysql> update st4 set roll_no=null;
+ERROR 1048 (23000): Column 'roll_no' cannot be null
+mysql> insert into st4 values(null,'kpmg' ,96 ,'ds' ,'fvg');
+ERROR 1048 (23000): Column 'roll_no' cannot be null
+mysql> desc st4;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| roll_no | int         | NO   | PRI | NULL    |       |
+| name    | varchar(30) | YES  |     | NULL    |       |
+| marks   | float       | YES  |     | NULL    |       |
+| course  | varchar(20) | YES  |     | NULL    |       |
+| adr     | varchar(20) | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+5 rows in set (0.017 sec)
+
+mysql> alter table st4 modify column roll_no int;
+Query OK, 4 rows affected (0.858 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> desc st4;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| roll_no | int         | YES  | UNI | NULL    |       |
+| name    | varchar(30) | YES  |     | NULL    |       |
+| marks   | float       | YES  |     | NULL    |       |
+| course  | varchar(20) | YES  |     | NULL    |       |
+| adr     | varchar(20) | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+5 rows in set (0.017 sec)
+
+mysql> show create table st4;
++-------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table | Create Table                                                                                                                                                                                                                                                                                     |
++-------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| st4   | CREATE TABLE `st4` (
+  `roll_no` int DEFAULT NULL,
+  `name` varchar(30) DEFAULT NULL,
+  `marks` float DEFAULT NULL,
+  `course` varchar(20) DEFAULT NULL,
+  `adr` varchar(20) DEFAULT NULL,
+  UNIQUE KEY `uk_roll` (`roll_no`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++-------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.007 sec)
+
+mysql> alter table st4 drop constraint uk_roll;
+Query OK, 0 rows affected (0.185 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+mysql> alter table st4 add constraint uk_roll primary key(roll_no);
+Query OK, 0 rows affected (1.069 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc st4;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| roll_no | int         | NO   | PRI | NULL    |       |
+| name    | varchar(30) | YES  |     | NULL    |       |
+| marks   | float       | YES  |     | NULL    |       |
+| course  | varchar(20) | YES  |     | NULL    |       |
+| adr     | varchar(20) | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+5 rows in set (0.024 sec)
+
+mysql> alter table st4 drop primary key;
+Query OK, 4 rows affected (0.240 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> desc st4;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| roll_no | int         | NO   |     | NULL    |       |
+| name    | varchar(30) | YES  |     | NULL    |       |
+| marks   | float       | YES  |     | NULL    |       |
+| course  | varchar(20) | YES  |     | NULL    |       |
+| adr     | varchar(20) | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+5 rows in set (0.021 sec)
+
+mysql> alter table st4 modify column roll_no int;
+Query OK, 0 rows affected (0.682 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc st4;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| roll_no | int         | YES  |     | NULL    |       |
+| name    | varchar(30) | YES  |     | NULL    |       |
+| marks   | float       | YES  |     | NULL    |       |
+| course  | varchar(20) | YES  |     | NULL    |       |
+| adr     | varchar(20) | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+5 rows in set (0.016 sec)
+mysql> create table govt(scheme varchar(20), applicant_name varchar(20),aadhar int ,primary key(scheme,aadhar));
+Query OK, 0 rows affected (0.122 sec)
+
+mysql> desc govt;
++----------------+-------------+------+-----+---------+-------+
+| Field          | Type        | Null | Key | Default | Extra |
++----------------+-------------+------+-----+---------+-------+
+| scheme         | varchar(20) | NO   | PRI | NULL    |       |
+| applicant_name | varchar(20) | YES  |     | NULL    |       |
+| aadhar         | int         | NO   | PRI | NULL    |       |
++----------------+-------------+------+-----+---------+-------+
+3 rows in set (0.020 sec)
+
+mysql> insert into govt values("housing","monu",123456789),("food","monu",123456789);
+Query OK, 2 rows affected (0.045 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> insert into govt values("housing","sonu",12
+    -> );
+Query OK, 1 row affected (0.037 sec)
+mysql> insert into govt values("housing","sonu",123456789);
+ERROR 1062 (23000): Duplicate entry 'housing-123456789' for key 'govt.PRIMARY'
+mysql> select * from govt;
++---------+----------------+-----------+
+| scheme  | applicant_name | aadhar    |
++---------+----------------+-----------+
+| food    | monu           | 123456789 |
+| housing | sonu           |        12 |
+| housing | monu           | 123456789 |
++---------+----------------+-----------+
+3 rows in set (0.005 sec)
+mysql> alter table  govt drop primary key;
+Query OK, 3 rows affected (0.226 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> desc govt;
++----------------+-------------+------+-----+---------+-------+
+| Field          | Type        | Null | Key | Default | Extra |
++----------------+-------------+------+-----+---------+-------+
+| scheme         | varchar(20) | NO   |     | NULL    |       |
+| applicant_name | varchar(20) | YES  |     | NULL    |       |
+| aadhar         | int         | NO   |     | NULL    |       |
++----------------+-------------+------+-----+---------+-------+
+3 rows in set (0.013 sec)
+
+mysql> alter table govt modify column scheme varchar(20);
+Query OK, 0 rows affected (0.601 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table govt modify  column aadhar int;
+Query OK, 0 rows affected (0.528 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc govt;
++----------------+-------------+------+-----+---------+-------+
+| Field          | Type        | Null | Key | Default | Extra |
++----------------+-------------+------+-----+---------+-------+
+| scheme         | varchar(20) | YES  |     | NULL    |       |
+| applicant_name | varchar(20) | YES  |     | NULL    |       |
+| aadhar         | int         | YES  |     | NULL    |       |
++----------------+-------------+------+-----+---------+-------+
+3 rows in set (0.015 sec)
+
+r 'keky(roll) references st4(roll_no))' at line 1
+mysql>  create table placement(roll int,company_name varchar(20),package int, constraint fk_roll foreign key(roll) references st4(roll_no));
+Query OK, 0 rows affected (0.417 sec)
+
+mysql> insert into placement values(103,"Surya",4);
+Query OK, 1 row affected (0.132 sec)
+
+mysql> alter table placement modify column package varchar(10);
+Query OK, 1 row affected (0.514 sec)
+Records: 1  Duplicates: 0  Warnings: 0
+mysql> insert into placement values(107,"klo","7LPA"),(107,"klo","5LPA"),
+    ->  (null,"klo","7LPA");
+Query OK, 3 rows affected (0.021 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select * from placement;
++------+--------------+---------+
+| roll | company_name | package |
++------+--------------+---------+
+|  103 | Surya        | 4       |
+|  107 | klo          | 7LPA    |
+|  107 | klo          | 5LPA    |
+| NULL | klo          | 7LPA    |
++------+--------------+---------+
+4 rows in set (0.007 sec)
+
+mysql> insert into placement values(10,"rohi","8LPA");
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`lalla1030`.`placement`, CONSTRAINT `fk_roll` FOREIGN KEY (`roll`) REFERENCES `st4` (`roll_no`))
+mysql> update placement set roll =10 where roll=103;
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`lalla1030`.`placement`, CONSTRAINT `fk_roll` FOREIGN KEY (`roll`) REFERENCES `st4` (`roll_no`))
+mysql> update st4 set roll_no=12 where roll_no=109;
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`lalla1030`.`placement`, CONSTRAINT `fk_roll` FOREIGN KEY (`roll`) REFERENCES `st4` (`roll_no`))
+mysql> alter table placement add constraint fk_rolll foreign key(roll) references st4(roll_no)on update cascade on delete cascade;
+Query OK, 4 rows affected (0.518 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> select*from st4;
++---------+-------+-------+--------+-------+
+| roll_no | name  | marks | course | adr   |
++---------+-------+-------+--------+-------+
+|      10 | surya |    94 | HS     | delhi |
+|     107 | rohit |    94 | LD     | delhi |
+|     108 | klo   |    94 | LD     | delhi |
+|     109 | Kanha |  91.6 | AI     | delhi |
++---------+-------+-------+--------+-------+
+4 rows in set (0.018 sec)
+
+mysql> delete from st4 where roll_no=109;
+Query OK, 1 row affected (0.131 sec)
+
+mysql> select* from st4;
++---------+-------+-------+--------+-------+
+| roll_no | name  | marks | course | adr   |
++---------+-------+-------+--------+-------+
+|      10 | surya |    94 | HS     | delhi |
+|     107 | rohit |    94 | LD     | delhi |
+|     108 | klo   |    94 | LD     | delhi |
++---------+-------+-------+--------+-------+
+3 rows in set (0.006 sec)
+
+mysql> select * from placement;
++------+--------------+---------+
+| roll | company_name | package |
++------+--------------+---------+
+|  107 | klo          | 7LPA    |
+|  107 | klo          | 5LPA    |
+| NULL | klo          | 7LPA    |
++------+--------------+---------+
+3 rows in set (0.006 sec)
+mysql> create table check_table(c1 int,c2 int, constraint chk_1  check(c1 >0));
+Query OK, 0 rows affected (0.123 sec)
+
+mysql> insert into check_table values(2,-2);
+Query OK, 1 row affected (0.047 sec)
+
+mysql> insert into check_table values(-2,-2);
+ERROR 3819 (HY000): Check constraint 'chk_1' is violated.
+mysql> alter table check_table drop constraint chk_1;
+Query OK, 0 rows affected (0.077 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+mysql> create table accounts(account_no int primary key auto_increment,balance float default 0 , name varchar(20));
+Query OK, 0 rows affected (0.143 sec)
+
+mysql> desc accounts;
++------------+-------------+------+-----+---------+----------------+
+| Field      | Type        | Null | Key | Default | Extra          |
++------------+-------------+------+-----+---------+----------------+
+| account_no | int         | NO   | PRI | NULL    | auto_increment |
+| balance    | float       | YES  |     | 0       |                |
+| name       | varchar(20) | YES  |     | NULL    |                |
++------------+-------------+------+-----+---------+----------------+
+3 rows in set (0.054 sec)
+
+mysql> insert into accounts(account_no,name) values(null,"sonu");
+Query OK, 1 row affected (0.042 sec)
+
+mysql> insert into accounts(account_no,name) values(null,"monu");
+Query OK, 1 row affected (0.040 sec)
+
+mysql> insert into accounts(account_no,name) values(null,"ravi");
+Query OK, 1 row affected (0.039 sec)
+
+mysql> select *from accounts;
++------------+---------+------+
+| account_no | balance | name |
++------------+---------+------+
+|          1 |       0 | sonu |
+|          2 |       0 | monu |
+|          3 |       0 | ravi |
++------------+---------+------+
+3 rows in set (0.007 sec)
+mysql> insert into accounts values(1001,5000,"rohit");
+Query OK, 1 row affected (0.038 sec)
+
+mysql> insert into accounts(balance,name) values(5000,"shachin");
+Query OK, 1 row affected (0.033 sec)
+
+mysql> select * from accounts;
++------------+---------+---------+
+| account_no | balance | name    |
++------------+---------+---------+
+|          1 |       0 | sonu    |
+|          2 |       0 | monu    |
+|          3 |       0 | ravi    |
+|       1001 |    5000 | rohit   |
+|       1002 |    5000 | shachin |
++------------+---------+---------+
+5 rows in set (0.005 sec)
+
+mysql> alter table accounts auto_increment=5001;
+Query OK, 0 rows affected (0.086 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> insert into accounts(balance,name) values(5000,"kapil");
+Query OK, 1 row affected (0.035 sec)
+
+mysql> select *from accounts;
++------------+---------+---------+
+| account_no | balance | name    |
++------------+---------+---------+
+|          1 |       0 | sonu    |
+|          2 |       0 | monu    |
+|          3 |       0 | ravi    |
+|       1001 |    5000 | rohit   |
+|       1002 |    5000 | shachin |
+|       5001 |    5000 | kapil   |
++------------+---------+---------+
+6 rows in set (0.005 sec)
+mysql> update accounts set account_no = 100 where account_no=1;
+Query OK, 1 row affected (0.042 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from accounts;
++------------+---------+---------+
+| account_no | balance | name    |
++------------+---------+---------+
+|          2 |       0 | monu    |
+|          3 |       0 | ravi    |
+|        100 |       0 | sonu    |
+|       1001 |    5000 | rohit   |
+|       1002 |    5000 | shachin |
+|       5001 |    5000 | kapil   |
++------------+---------+---------+
+6 rows in set (0.005 sec)
+mysql> alter table students add constraint uk_roll primary key(roll_no);
+ERROR 1062 (23000): Duplicate entry '107' for key 'students.PRIMARY'
+mysql> delete from students where roll_no=107;
+Query OK, 2 rows affected (0.038 sec)
+
+mysql> alter table students add constraint uk_roll primary key(roll_no);
+Query OK, 0 rows affected (0.646 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+mysql> alter table students modify column roll_no int auto_increment;
+Query OK, 8 rows affected (0.272 sec)
+Records: 8  Duplicates: 0  Warnings: 0
+
+mysql> select * from students;
++---------+---------+-------+--------+
+| roll_no | name    | marks | course |
++---------+---------+-------+--------+
+|     101 | amit    |    91 | DS     |
+|     103 | surya   |    94 | DS     |
+|     104 | rohit   |    99 | DS     |
+|     105 | hardik  |  73.6 | DS     |
+|     106 | hardik  |    63 | DS     |
+|     108 | Kanha   |  91.6 | DS     |
+|     109 | Krishna |    52 | DS     |
+|     110 | kalua   |    89 | DS     |
++---------+---------+-------+--------+
+8 rows in set (0.005 sec)
+
+mysql> insert into students values(null,"sonu",99,"DSA");
+Query OK, 1 row affected (0.029 sec)
+
+mysql> select * from students;
++---------+---------+-------+--------+
+| roll_no | name    | marks | course |
++---------+---------+-------+--------+
+|     101 | amit    |    91 | DS     |
+|     103 | surya   |    94 | DS     |
+|     104 | rohit   |    99 | DS     |
+|     105 | hardik  |  73.6 | DS     |
+|     106 | hardik  |    63 | DS     |
+|     108 | Kanha   |  91.6 | DS     |
+|     109 | Krishna |    52 | DS     |
+|     110 | kalua   |    89 | DS     |
+|     111 | sonu    |    99 | DSA    |
++---------+---------+-------+--------+
+9 rows in set (0.005 sec)
+mysql> alter table accounts modify column account_no int;
+Query OK, 6 rows affected (0.249 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql> desc accounts;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| account_no | int         | NO   | PRI | NULL    |       |
+| balance    | float       | YES  |     | 0       |       |
+| name       | varchar(20) | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+3 rows in set (0.015 sec)
+
